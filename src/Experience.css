@@ -63,3 +63,10 @@
   color: #f1e4c6;
   font-size: 0.95rem;
 }
+
+.experience-hint {
+  font-size: 0.85em;
+  opacity: 0.75;
+  margin-top: -6px;
+  text-align: center;
+}

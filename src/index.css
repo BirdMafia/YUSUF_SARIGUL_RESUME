@@ -2,7 +2,8 @@
 body {
   margin: 0;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  background-color: #004466;
+  background-color: #002244;
+  overflow-x: hidden;
   color: #fff;
 }
 
