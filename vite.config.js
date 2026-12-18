@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Served from https://birdmafia.github.io/YUSUF_SARIGUL_RESUME/
+// GitHub Pages serves the site from /YUSUF_SARIGUL_RESUME/.
+// Netlify (which sets NETLIFY=true during builds) serves it from the domain root.
 export default defineConfig({
-  base: '/YUSUF_SARIGUL_RESUME/',
+  base: process.env.NETLIFY ? '/' : '/YUSUF_SARIGUL_RESUME/',
   plugins: [react()],
 });
