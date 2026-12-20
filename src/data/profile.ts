@@ -76,7 +76,7 @@ export const experience: Job[] = [
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: 'Languages', items: ['Python', 'Rust', 'JavaScript / TypeScript', 'SQL', 'PowerShell', 'Bash', 'C / C++', 'Java', 'Verilog / SystemVerilog', 'MATLAB'] },
+  { group: 'Languages', items: ['Python', 'Rust', 'JavaScript', 'HTML / CSS', 'SQL', 'PowerShell', 'Bash', 'C / C++', 'Java', 'Verilog / SystemVerilog', 'MATLAB'] },
   { group: 'Application development', items: ['Django', 'FastAPI', 'htmx', 'Astro', 'Tauri', 'Progressive web apps', 'REST API integration', 'SQLite / PostgreSQL'] },
   { group: 'AI & data', items: ['scikit-learn', 'pandas / NumPy', 'TensorFlow Lite', 'YOLOv5', 'YAMNet', 'OpenCV', 'Model evaluation', 'AI-assisted development'] },
   { group: 'Automation & DevOps', items: ['GitHub Actions', 'Docker / Compose', 'n8n', 'Linux (Ubuntu)', 'VirtualBox', 'Cross-platform CI'] },
