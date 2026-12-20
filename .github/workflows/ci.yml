@@ -1,0 +1,32 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check every page was built
+        run: |
+          for page in index.html 404.html projects/pc-health/index.html projects/home-guardian/index.html \
+                      projects/storm-risk/index.html projects/shoebae/index.html \
+                      projects/alert-triage/index.html projects/drivenav/index.html; do
+            test -s "dist/$page" || { echo "missing dist/$page"; exit 1; }
+          done
