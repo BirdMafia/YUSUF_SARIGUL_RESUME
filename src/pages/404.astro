@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Page not found | Yusuf Sarigul">
+  <div class="wrap" style="padding-top: 64px;">
+    <h1>Page not found</h1>
+    <p>That page doesn't exist. <a href={base}>Go to the home page</a>.</p>
+  </div>
+</Base>

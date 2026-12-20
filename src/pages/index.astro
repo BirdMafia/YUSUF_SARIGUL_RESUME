@@ -1,0 +1,451 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { profile, experience, skills } from '../data/profile';
+import { products, otherProjects, earlierWork, projectsWithPages } from '../data/projects';
+
+const base = import.meta.env.BASE_URL;
+const hasPage = new Set(projectsWithPages.map((p) => p.slug));
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <div class="panel">
+        <h1>{profile.name}</h1>
+        <p class="headline">{profile.headline}</p>
+        <p class="focus">{profile.focus.join(' / ')}</p>
+        <p class="edu">{profile.education}</p>
+        <p class="summary">{profile.summary}</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See my projects <Icon name="arrow" /></a>
+          <a class="btn" href={profile.github} rel="noopener"><Icon name="github" /> GitHub</a>
+          <a class="btn" href={profile.linkedin} rel="noopener"><Icon name="linkedin" /> LinkedIn</a>
+          <a class="btn" href={`mailto:${profile.email}`}><Icon name="mail" /> Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="wrap">
+      <h2 class="section-title">Projects</h2>
+      <p class="intro">
+        Four cross-platform products I am building, each rebuilt from an earlier project into something people can use
+        day to day. Every one is open source with tests and continuous integration.
+      </p>
+
+      <div class="products">
+        {products.map((p, i) => (
+          <article class="product">
+            <div class="media">
+              {p.shots.length > 0 ? (
+                <a href={`${base}projects/${p.slug}/`} tabindex="-1" aria-hidden="true">
+                  <Image
+                    src={p.shots[0].src}
+                    alt=""
+                    widths={[480, 720, 960]}
+                    sizes="(max-width: 860px) 100vw, 520px"
+                    class:list={['shot', { phone: p.shots[0].phone }]}
+                  />
+                </a>
+              ) : p.terminal ? (
+                <pre class="terminal" aria-label={`${p.name} command line example`}>{p.terminal}</pre>
+              ) : null}
+            </div>
+            <div class="body">
+              <p class="meta">
+                <span class="num">{pad(i + 1)}</span>
+                <span class="status">{p.status}</span>
+              </p>
+              <h3><a href={`${base}projects/${p.slug}/`}>{p.name}</a></h3>
+              <p class="tagline">{p.tagline}</p>
+              <p>{p.summary}</p>
+              {p.platforms && <p class="platforms">{p.platforms}</p>}
+              <ul class="tech">{p.tech.map((t) => <li>{t}</li>)}</ul>
+              <div class="card-links">
+                <a class="btn primary" href={`${base}projects/${p.slug}/`}>How I built it <Icon name="arrow" /></a>
+                {p.links.map((l) => (
+                  <a class="btn" href={l.href} rel="noopener">
+                    <Icon name={l.href.startsWith('https://github.com') ? 'github' : 'external'} /> {l.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <h3 class="sub">More projects</h3>
+      <div class="grid">
+        {otherProjects.map((p, i) => (
+          <article class="mini">
+            <h4>
+              <span class="num">{pad(products.length + i + 1)}</span>
+              {hasPage.has(p.slug) ? <a href={`${base}projects/${p.slug}/`}>{p.name}</a> : p.name}
+            </h4>
+            <ul class="tech">{p.tech.slice(0, 5).map((t) => <li>{t}</li>)}</ul>
+            <p>{p.summary}</p>
+            <p class="mini-links">
+              <span class="status">{p.status}</span>
+              {hasPage.has(p.slug) && <a href={`${base}projects/${p.slug}/`}>Details</a>}
+              {p.links.map((l) => <a href={l.href} rel="noopener">{l.label}</a>)}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <h3 class="sub">Earlier work</h3>
+      <ul class="earlier">
+        {earlierWork.map((w) => (
+          <li>
+            {w.href ? <a href={w.href} rel="noopener">{w.name}</a> : <strong>{w.name}</strong>}
+            <span> · {w.note}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="wrap">
+      <h2 class="section-title">Professional experience</h2>
+      <ol class="jobs">
+        {experience.map((job) => (
+          <li class="job">
+            <div class="job-head">
+              <h3>{job.company}</h3>
+              <p class="dates">{job.dates}</p>
+            </div>
+            <p class="role">{job.role}</p>
+            {(job.team || job.location) && <p class="where">{[job.team, job.location].filter(Boolean).join(' | ')}</p>}
+            <ul class="bullets">{job.bullets.map((b) => <li>{b}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills">
+        {skills.map((s) => (
+          <div>
+            <h3>{s.group}</h3>
+            <ul class="chips">{s.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="wrap">
+      <h2 class="section-title">Education</h2>
+      <div class="job">
+        <div class="job-head">
+          <h3>Mississippi State University</h3>
+          <p class="dates">May 2025</p>
+        </div>
+        <p class="role">Bachelor of Science in Computer Engineering</p>
+        <p class="where">Starkville, MS</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 40px 0 8px;
+  }
+
+  /* Mirrors the resume header: pale panel, thick accent bar on the left, thin dark border */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--ink);
+    border-left: 8px solid var(--accent);
+    padding: 40px 36px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .headline {
+    margin: 10px 0 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  .focus {
+    margin: 0;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+  }
+
+  .edu {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .summary {
+    max-width: 720px;
+    margin: 22px auto 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .intro {
+    max-width: 760px;
+    color: var(--muted);
+    margin: -8px 0 28px;
+  }
+
+  .products {
+    display: grid;
+    gap: 48px;
+  }
+
+  .product {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: center;
+  }
+
+  .product:nth-child(even) .media {
+    order: 2;
+  }
+
+  .media {
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .shot {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(36, 59, 58, 0.12);
+  }
+
+  .shot.phone {
+    width: auto;
+    max-height: 440px;
+    border-radius: 22px;
+  }
+
+  .media .terminal {
+    width: 100%;
+  }
+
+  .meta {
+    margin: 0 0 6px;
+  }
+
+  .product h3 {
+    font-size: 1.6rem;
+  }
+
+  .product h3 a,
+  .mini h4 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .product h3 a:hover,
+  .mini h4 a:hover {
+    color: var(--accent);
+  }
+
+  .tagline {
+    margin: 4px 0 10px;
+    font-weight: 700;
+    color: var(--accent-strong);
+  }
+
+  .platforms {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .sub {
+    margin: 64px 0 18px;
+    font-size: 1.15rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 40px;
+  }
+
+  .mini h4 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+  }
+
+  .mini p {
+    margin: 8px 0 0;
+  }
+
+  .mini-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .earlier {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted);
+  }
+
+  .earlier li {
+    margin: 4px 0;
+  }
+
+  .jobs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 28px;
+  }
+
+  .job-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
+  .job h3 {
+    font-size: 1.3rem;
+    text-transform: uppercase;
+  }
+
+  .dates {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .role {
+    margin: 2px 0 0;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .where {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .bullets {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Slash bullets, as in the resume */
+  .bullets li {
+    position: relative;
+    padding-left: 22px;
+    margin: 4px 0;
+  }
+
+  .bullets li::before {
+    content: '/';
+    position: absolute;
+    left: 4px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .skills h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .chips li {
+    font-size: 0.85rem;
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 999px;
+  }
+
+  @media (max-width: 860px) {
+    .product {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .product:nth-child(even) .media {
+      order: 0;
+    }
+
+    .grid,
+    .skills {
+      grid-template-columns: 1fr;
+    }
+
+    .panel {
+      padding: 28px 18px;
+    }
+  }
+
+  @media (min-width: 861px) and (max-width: 1000px) {
+    .skills {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
